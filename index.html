@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Failure Thinking Activity</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+      color: #222;
+    }
+    .container {
+      max-width: 980px;
+      margin: 32px auto;
+      background: #fff;
+      padding: 32px 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-radius: 10px;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      color: #111;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    .box {
+      border-left: 5px solid #444;
+      background: #fafafa;
+      padding: 16px 18px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+    ul {
+      margin-top: 0.5rem;
+      padding-left: 1.2rem;
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+    .steps ol {
+      padding-left: 1.4rem;
+    }
+    .steps li {
+      margin-bottom: 0.5rem;
+    }
+    .report {
+      background: #f3f6fb;
+      border: 1px solid #d8e2f2;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+    .footer-note {
+      margin-top: 24px;
+      font-style: italic;
+      color: #444;
+    }
+    @media print {
+      body {
+        background: #fff;
+      }
+      .container {
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Failure Thinking Activity</h1>
+    <p class="subtitle">Pick one realistic failure mode, simulate it in your project, observe what happens, and report back.</p>
+
+    <div class="box">
+      <strong>Goal:</strong> Move from <em>“it works”</em> to <em>“what breaks?”</em>.
+    </div>
+
+    <h2>Example Failure Modes</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Runtime / System</h3>
+        <ul>
+          <li>Kill the server while the app is running</li>
+          <li>Restart the backend and refresh the frontend</li>
+          <li>Run the frontend without the backend</li>
+          <li>Start services in the wrong order</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>API / Network</h3>
+        <ul>
+          <li>Change the API URL to a wrong endpoint</li>
+          <li>Simulate a timeout or add artificial delay</li>
+          <li>Force a 500 server error</li>
+          <li>Disconnect internet or block a request</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Data Issues</h3>
+        <ul>
+          <li>Return <code>null</code> instead of expected data</li>
+          <li>Delete some records from the database</li>
+          <li>Insert duplicate records</li>
+          <li>Test with an empty database</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Configuration / Secrets</h3>
+        <ul>
+          <li>Remove the <code>.env</code> file</li>
+          <li>Use an invalid API key</li>
+          <li>Break a Firebase or cloud config value</li>
+          <li>Point to the wrong database connection string</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Input / User Behavior</h3>
+        <ul>
+          <li>Submit empty fields</li>
+          <li>Enter very long strings</li>
+          <li>Use the wrong format intentionally</li>
+          <li>Click buttons rapidly or out of order</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Edge Cases</h3>
+        <ul>
+          <li>No data exists yet</li>
+          <li>First-time user flow</li>
+          <li>Double submission of the same action</li>
+          <li>User refreshes during a critical step</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Team Task</h2>
+    <div class="steps">
+      <ol>
+        <li><strong>Choose one failure mode</strong> relevant to your project.</li>
+        <li><strong>Apply it</strong> in your codebase as a team.</li>
+        <li><strong>Observe</strong> what happens in the system.</li>
+        <li><strong>Decide</strong> whether the current behavior is acceptable.</li>
+        <li><strong>Prepare to report back</strong> to the class.</li>
+      </ol>
+    </div>
+
+    <h2>Report Back</h2>
+    <div class="report">
+      <p><strong>Your team should be ready to answer:</strong></p>
+      <ul>
+        <li>What failure mode did you choose?</li>
+        <li>Why is it realistic for your project?</li>
+        <li>What did you expect would happen?</li>
+        <li>What actually happened?</li>
+        <li>Is that behavior acceptable?</li>
+        <li>What is one fix or improvement?</li>
+      </ul>
+    </div>
+
+    <p class="footer-note">If nothing breaks, you probably did not try hard enough.</p>
+  </div>
+</body>
+</html>
